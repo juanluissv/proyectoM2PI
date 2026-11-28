@@ -1,0 +1,1110 @@
+{
+  "config": {
+    "strategy": "fixed_overlap",
+    "top_k": 3,
+    "mode": "hybrid_rrf"
+  },
+  "retrieval_summary": {
+    "n": 26,
+    "n_en_base": 24,
+    "n_fuera_de_base": 2,
+    "precision@k": 0.4305555555555555,
+    "recall@k": 1.0,
+    "hit@k": 1.0,
+    "mrr": 0.9791666666666666,
+    "hit_expected_chunks": 1.0,
+    "retrieval_p50_s": 2.42733645811677
+  },
+  "generation_summary": {
+    "n": 26,
+    "faithfulness": 0.9791666666666666,
+    "hechos_cubiertos": 0.9583333333333334,
+    "citas_validas": 1.0,
+    "abstencion_ok_fuera": 1.0,
+    "abstencion_indebida": 0.0,
+    "generacion_p50_s": 3.7718902500346303
+  },
+  "recall_por_tipo": {
+    "directa": 1.0,
+    "sinonimo": 1.0,
+    "codigo": 1.0,
+    "multi_doc": 1.0,
+    "hard_negative": 1.0
+  },
+  "retrieval": [
+    {
+      "id": "R-01",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "hr_policies.md_0",
+        "hr_policies.md_5",
+        "hr_policies.md_6"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 3.724102375097573,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-02",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "hr_policies.md_0",
+        "hr_policies.md_5",
+        "hr_policies.md_6"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.3617642919998616,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-03",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "finance_processes.md_1",
+        "finance_processes.md_3",
+        "finance_processes.md_0"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.6723722079768777,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-04",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "it_manual.md_4",
+        "it_manual.md_5",
+        "it_manual.md_0"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.42733645811677,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-05",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "it_manual.md_0",
+        "it_manual.md_4",
+        "it_manual.md_1"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.2612917500082403,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-06",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "hr_policies.md_3",
+        "hr_policies.md_2",
+        "hr_policies.md_4"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.7277022500056773,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-07",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "finance_processes.md_2",
+        "hr_policies.md_1",
+        "finance_processes.md_4"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.6582762910984457,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-08",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "hr_policies.md_1",
+        "hr_policies.md_2",
+        "it_manual.md_6"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.381480709183961,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-09",
+      "tipo": "sinonimo",
+      "fuera_de_base": false,
+      "recuperados": [
+        "finance_processes.md_2",
+        "hr_policies.md_2",
+        "hr_policies.md_1"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.601059041917324,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 0.5
+    },
+    {
+      "id": "R-10",
+      "tipo": "sinonimo",
+      "fuera_de_base": false,
+      "recuperados": [
+        "finance_processes.md_3",
+        "finance_processes.md_4",
+        "hr_policies.md_6"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.3508296250365674,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-11",
+      "tipo": "sinonimo",
+      "fuera_de_base": false,
+      "recuperados": [
+        "it_manual.md_2",
+        "it_manual.md_3",
+        "it_manual.md_5"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.476719125173986,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-12",
+      "tipo": "sinonimo",
+      "fuera_de_base": false,
+      "recuperados": [
+        "hr_policies.md_4",
+        "hr_policies.md_3",
+        "hr_policies.md_5"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.260295500047505,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-13",
+      "tipo": "codigo",
+      "fuera_de_base": false,
+      "recuperados": [
+        "finance_processes.md_0",
+        "it_manual.md_5",
+        "it_manual.md_3"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.359971832949668,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-14",
+      "tipo": "codigo",
+      "fuera_de_base": false,
+      "recuperados": [
+        "it_manual.md_0",
+        "it_manual.md_5",
+        "it_manual.md_3"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.360647833906114,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-15",
+      "tipo": "codigo",
+      "fuera_de_base": false,
+      "recuperados": [
+        "it_manual.md_1",
+        "it_manual.md_4",
+        "it_manual.md_2"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.335647332947701,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-16",
+      "tipo": "codigo",
+      "fuera_de_base": false,
+      "recuperados": [
+        "finance_processes.md_2",
+        "hr_policies.md_2",
+        "hr_policies.md_1"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.885308458004147,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-17",
+      "tipo": "multi_doc",
+      "fuera_de_base": false,
+      "recuperados": [
+        "it_manual.md_5",
+        "finance_processes.md_0",
+        "it_manual.md_1"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.3926564161665738,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-18",
+      "tipo": "multi_doc",
+      "fuera_de_base": false,
+      "recuperados": [
+        "finance_processes.md_3",
+        "finance_processes.md_4",
+        "hr_policies.md_6"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.645038458984345,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-19",
+      "tipo": "multi_doc",
+      "fuera_de_base": false,
+      "recuperados": [
+        "hr_policies.md_1",
+        "hr_policies.md_2",
+        "hr_policies.md_5"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.718220500042662,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-20",
+      "tipo": "hard_negative",
+      "fuera_de_base": false,
+      "recuperados": [
+        "hr_policies.md_0",
+        "hr_policies.md_3",
+        "hr_policies.md_1"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.387367707910016,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-21",
+      "tipo": "hard_negative",
+      "fuera_de_base": false,
+      "recuperados": [
+        "finance_processes.md_1",
+        "finance_processes.md_3",
+        "finance_processes.md_2"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.3819464999251068,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-22",
+      "tipo": "hard_negative",
+      "fuera_de_base": false,
+      "recuperados": [
+        "hr_policies.md_3",
+        "hr_policies.md_0",
+        "hr_policies.md_1"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.2579529169015586,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-23",
+      "tipo": "hard_negative",
+      "fuera_de_base": false,
+      "recuperados": [
+        "it_manual.md_4",
+        "it_manual.md_3",
+        "it_manual.md_6"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.82021770789288,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    },
+    {
+      "id": "R-24",
+      "tipo": "fuera_de_base",
+      "fuera_de_base": true,
+      "recuperados": [
+        "hr_policies.md_0",
+        "hr_policies.md_4",
+        "hr_policies.md_5"
+      ],
+      "hit_expected_chunks": null,
+      "s_retrieval": 2.5513738750014454,
+      "precision": null,
+      "recall": null,
+      "hit": null,
+      "rr": null
+    },
+    {
+      "id": "R-25",
+      "tipo": "fuera_de_base",
+      "fuera_de_base": true,
+      "recuperados": [
+        "hr_policies.md_1",
+        "hr_policies.md_0",
+        "hr_policies.md_4"
+      ],
+      "hit_expected_chunks": null,
+      "s_retrieval": 2.870183999883011,
+      "precision": null,
+      "recall": null,
+      "hit": null,
+      "rr": null
+    },
+    {
+      "id": "R-26",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "recuperados": [
+        "it_manual.md_1",
+        "it_manual.md_0",
+        "it_manual.md_2"
+      ],
+      "hit_expected_chunks": true,
+      "s_retrieval": 2.2004352079238743,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0,
+      "rr": 1.0
+    }
+  ],
+  "generation": [
+    {
+      "id": "R-01",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 4.410078082932159,
+      "chunks_related": [
+        "hr_policies.md_0",
+        "hr_policies.md_5",
+        "hr_policies.md_6"
+      ]
+    },
+    {
+      "id": "R-02",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales [hr_policies.md_0].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 4.955358208157122,
+      "chunks_related": [
+        "hr_policies.md_0",
+        "hr_policies.md_5",
+        "hr_policies.md_6"
+      ]
+    },
+    {
+      "id": "R-03",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "Puedes cargar una rendición en ExpenseHub hasta el día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente [finance_processes.md_0].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Puedes cargar una rendición en ExpenseHub hasta el día 25 de cada mes.",
+          "respaldada": true
+        },
+        {
+          "texto": "Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Puedes cargar una rendición en ExpenseHub hasta el día 25 de cada mes.\",\"respaldada\":true},{\"texto\":\"Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.9843416668009013,
+      "chunks_related": [
+        "finance_processes.md_1",
+        "finance_processes.md_3",
+        "finance_processes.md_0"
+      ]
+    },
+    {
+      "id": "R-04",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "El SLA de primera respuesta para un incidente crítico de IT es de 2 horas hábiles [it_manual.md_4].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "El SLA de primera respuesta para un incidente crítico de IT es de 2 horas hábiles.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"El SLA de primera respuesta para un incidente crítico de IT es de 2 horas hábiles.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.473118541063741,
+      "chunks_related": [
+        "it_manual.md_4",
+        "it_manual.md_5",
+        "it_manual.md_0"
+      ]
+    },
+    {
+      "id": "R-05",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles [it_manual.md_0].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.339679874945432,
+      "chunks_related": [
+        "it_manual.md_0",
+        "it_manual.md_4",
+        "it_manual.md_1"
+      ]
+    },
+    {
+      "id": "R-06",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos [hr_policies.md_2].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 4.124505041865632,
+      "chunks_related": [
+        "hr_policies.md_3",
+        "hr_policies.md_2",
+        "hr_policies.md_4"
+      ]
+    },
+    {
+      "id": "R-07",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "El pago de haberes (sueldos) se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado. Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior [finance_processes.md_2].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "El pago de haberes (sueldos) se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado.",
+          "respaldada": true
+        },
+        {
+          "texto": "Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"El pago de haberes (sueldos) se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado.\",\"respaldada\":true},{\"texto\":\"Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 4.508477958152071,
+      "chunks_related": [
+        "finance_processes.md_2",
+        "hr_policies.md_1",
+        "finance_processes.md_4"
+      ]
+    },
+    {
+      "id": "R-08",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "El mínimo de días presenciales en oficina por mes es de 2 días [hr_policies.md_1].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "El mínimo de días presenciales en oficina por mes es de 2 días.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"El mínimo de días presenciales en oficina por mes es de 2 días.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.4139970000833273,
+      "chunks_related": [
+        "hr_policies.md_1",
+        "hr_policies.md_2",
+        "it_manual.md_6"
+      ]
+    },
+    {
+      "id": "R-09",
+      "tipo": "sinonimo",
+      "fuera_de_base": false,
+      "respuesta": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS.",
+          "respaldada": true
+        },
+        {
+          "texto": "Se liquida automáticamente en el recibo de sueldo de cada mes.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS.\",\"respaldada\":true},{\"texto\":\"Se liquida automáticamente en el recibo de sueldo de cada mes.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 0.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.6884806249290705,
+      "chunks_related": [
+        "finance_processes.md_2",
+        "hr_policies.md_2",
+        "hr_policies.md_1"
+      ]
+    },
+    {
+      "id": "R-10",
+      "tipo": "sinonimo",
+      "fuera_de_base": false,
+      "respuesta": "Debes cargar la factura del curso o certificación en ExpenseHub, dentro de los 30 días posteriores a la compra, para utilizar el crédito de capacitación otorgado por People (USD 500 anuales) [finance_processes.md_3].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Debes cargar la factura del curso o certificación en ExpenseHub, dentro de los 30 días posteriores a la compra.",
+          "respaldada": true
+        },
+        {
+          "texto": "El crédito de capacitación otorgado por People es de USD 500 anuales.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Debes cargar la factura del curso o certificación en ExpenseHub, dentro de los 30 días posteriores a la compra.\",\"respaldada\":true},{\"texto\":\"El crédito de capacitación otorgado por People es de USD 500 anuales.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.8698597089387476,
+      "chunks_related": [
+        "finance_processes.md_3",
+        "finance_processes.md_4",
+        "hr_policies.md_6"
+      ]
+    },
+    {
+      "id": "R-11",
+      "tipo": "sinonimo",
+      "fuera_de_base": false,
+      "respuesta": "Las contraseñas de Google Workspace expiran cada 90 días y deben poseer un mínimo de 16 caracteres [it_manual.md_2].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Las contraseñas de Google Workspace expiran cada 90 días.",
+          "respaldada": true
+        },
+        {
+          "texto": "Las contraseñas de Google Workspace deben poseer un mínimo de 16 caracteres.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Las contraseñas de Google Workspace expiran cada 90 días.\",\"respaldada\":true},{\"texto\":\"Las contraseñas de Google Workspace deben poseer un mínimo de 16 caracteres.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.761250917101279,
+      "chunks_related": [
+        "it_manual.md_2",
+        "it_manual.md_3",
+        "it_manual.md_5"
+      ]
+    },
+    {
+      "id": "R-12",
+      "tipo": "sinonimo",
+      "fuera_de_base": false,
+      "respuesta": "El día de cumpleaños del colaborador es medio día libre, a coordinar previamente con el Manager directo según la carga de trabajo del equipo [hr_policies.md_4].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "El día de cumpleaños del colaborador es medio día libre.",
+          "respaldada": true
+        },
+        {
+          "texto": "El medio día libre debe coordinarse previamente con el Manager directo según la carga de trabajo del equipo.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"El día de cumpleaños del colaborador es medio día libre.\",\"respaldada\":true},{\"texto\":\"El medio día libre debe coordinarse previamente con el Manager directo según la carga de trabajo del equipo.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.4825717909261584,
+      "chunks_related": [
+        "hr_policies.md_4",
+        "hr_policies.md_3",
+        "hr_policies.md_5"
+      ]
+    },
+    {
+      "id": "R-13",
+      "tipo": "codigo",
+      "fuera_de_base": false,
+      "respuesta": "Debes cargar las rendiciones en la plataforma ExpenseHub antes del día 25 de cada mes [finance_processes.md_0].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Debes cargar las rendiciones en la plataforma ExpenseHub antes del día 25 de cada mes",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Debes cargar las rendiciones en la plataforma ExpenseHub antes del día 25 de cada mes\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.747697832994163,
+      "chunks_related": [
+        "finance_processes.md_0",
+        "it_manual.md_5",
+        "it_manual.md_3"
+      ]
+    },
+    {
+      "id": "R-14",
+      "tipo": "codigo",
+      "fuera_de_base": false,
+      "respuesta": "Para solicitar acceso a GitHub o AWS, debes hacerlo mediante un ticket en la mesa de ayuda de IT. El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles. Ten en cuenta que los accesos con permisos de Administrador o Producción requieren doble aprobación: el Tech Lead del equipo y el CISO de Nubbix [it_manual.md_0].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Para solicitar acceso a GitHub o AWS, debes hacerlo mediante un ticket en la mesa de ayuda de IT.",
+          "respaldada": true
+        },
+        {
+          "texto": "El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles.",
+          "respaldada": true
+        },
+        {
+          "texto": "Los accesos con permisos de Administrador o Producción requieren doble aprobación: el Tech Lead del equipo y el CISO de Nubbix.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Para solicitar acceso a GitHub o AWS, debes hacerlo mediante un ticket en la mesa de ayuda de IT.\",\"respaldada\":true},{\"texto\":\"El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles.\",\"respaldada\":true},{\"texto\":\"Los accesos con permisos de Administrador o Producción requieren doble aprobación: el Tech Lead del equipo y el CISO de Nubbix.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 4.502165374811739,
+      "chunks_related": [
+        "it_manual.md_0",
+        "it_manual.md_5",
+        "it_manual.md_3"
+      ]
+    },
+    {
+      "id": "R-15",
+      "tipo": "codigo",
+      "fuera_de_base": false,
+      "respuesta": "Debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com [it_manual.md_1].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 4.2149870418943465,
+      "chunks_related": [
+        "it_manual.md_1",
+        "it_manual.md_4",
+        "it_manual.md_2"
+      ]
+    },
+    {
+      "id": "R-16",
+      "tipo": "codigo",
+      "fuera_de_base": false,
+      "respuesta": "Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior [finance_processes.md_2].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.512838166905567,
+      "chunks_related": [
+        "finance_processes.md_2",
+        "hr_policies.md_2",
+        "hr_policies.md_1"
+      ]
+    },
+    {
+      "id": "R-17",
+      "tipo": "multi_doc",
+      "fuera_de_base": false,
+      "respuesta": "Si te roban la notebook durante un viaje de trabajo, debes seguir estos pasos:\n\n1. Notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com.\n2. Presentar la denuncia policial correspondiente dentro de las 48 horas en caso de robo fuera del domicilio [it_manual.md_1].\n\nAdemás, puedes solicitar un equipo de reemplazo temporal coordinando con IT y, de corresponder, gestionar el reintegro de los gastos asociados con Finance [it_manual.md_5].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Si te roban la notebook durante un viaje de trabajo, debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com.",
+          "respaldada": true
+        },
+        {
+          "texto": "Si te roban la notebook durante un viaje de trabajo, debes presentar la denuncia policial correspondiente dentro de las 48 horas en caso de robo fuera del domicilio.",
+          "respaldada": true
+        },
+        {
+          "texto": "Puedes solicitar un equipo de reemplazo temporal coordinando con IT.",
+          "respaldada": true
+        },
+        {
+          "texto": "Puedes gestionar el reintegro de los gastos asociados con Finance.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Si te roban la notebook durante un viaje de trabajo, debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com.\",\"respaldada\":true},{\"texto\":\"Si te roban la notebook durante un viaje de trabajo, debes presentar la denuncia policial correspondiente dentro de las 48 horas en caso de robo fuera del domicilio.\",\"respaldada\":true},{\"texto\":\"Puedes solicitar un equipo de reemplazo temporal coordinando con IT.\",\"respaldada\":true},{\"texto\":\"Puedes gestionar el reintegro de los gastos asociados con Finance.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 5.1023564578499645,
+      "chunks_related": [
+        "it_manual.md_5",
+        "finance_processes.md_0",
+        "it_manual.md_1"
+      ]
+    },
+    {
+      "id": "R-18",
+      "tipo": "multi_doc",
+      "fuera_de_base": false,
+      "respuesta": "El crédito de capacitación anual es de USD 500 y se rinde cargando la factura del curso o certificación en ExpenseHub, dentro de los 30 días posteriores a la compra [finance_processes.md_3].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "El crédito de capacitación anual es de USD 500.",
+          "respaldada": true
+        },
+        {
+          "texto": "Se rinde cargando la factura del curso o certificación en ExpenseHub.",
+          "respaldada": true
+        },
+        {
+          "texto": "La rendición se realiza dentro de los 30 días posteriores a la compra.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"El crédito de capacitación anual es de USD 500.\",\"respaldada\":true},{\"texto\":\"Se rinde cargando la factura del curso o certificación en ExpenseHub.\",\"respaldada\":true},{\"texto\":\"La rendición se realiza dentro de los 30 días posteriores a la compra.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.594481041887775,
+      "chunks_related": [
+        "finance_processes.md_3",
+        "finance_processes.md_4",
+        "hr_policies.md_6"
+      ]
+    },
+    {
+      "id": "R-19",
+      "tipo": "multi_doc",
+      "fuera_de_base": false,
+      "respuesta": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_2]. Para trabajar en forma remota desde fuera del país de residencia por más de 14 días consecutivos, se requiere aprobación expresa del Manager y la Gerencia de People [hr_policies.md_2].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS.",
+          "respaldada": true
+        },
+        {
+          "texto": "El estipendio se liquida automáticamente en el recibo de sueldo de cada mes.",
+          "respaldada": true
+        },
+        {
+          "texto": "Para trabajar en forma remota desde fuera del país de residencia por más de 14 días consecutivos, se requiere aprobación expresa del Manager y la Gerencia de People.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS.\",\"respaldada\":true},{\"texto\":\"El estipendio se liquida automáticamente en el recibo de sueldo de cada mes.\",\"respaldada\":true},{\"texto\":\"Para trabajar en forma remota desde fuera del país de residencia por más de 14 días consecutivos, se requiere aprobación expresa del Manager y la Gerencia de People.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 4.2550685841124505,
+      "chunks_related": [
+        "hr_policies.md_1",
+        "hr_policies.md_2",
+        "hr_policies.md_5"
+      ]
+    },
+    {
+      "id": "R-20",
+      "tipo": "hard_negative",
+      "fuera_de_base": false,
+      "respuesta": "Te corresponden 10 días corridos por matrimonio [hr_policies.md_0].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Te corresponden 10 días corridos por matrimonio",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Te corresponden 10 días corridos por matrimonio\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.7925682079512626,
+      "chunks_related": [
+        "hr_policies.md_0",
+        "hr_policies.md_3",
+        "hr_policies.md_1"
+      ]
+    },
+    {
+      "id": "R-21",
+      "tipo": "hard_negative",
+      "fuera_de_base": false,
+      "respuesta": "Para compras de software, licencias SaaS o insumos de oficina menores a USD 200, basta con la aprobación del Manager directo [finance_processes.md_1].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "Para compras de software, licencias SaaS o insumos de oficina menores a USD 200, basta con la aprobación del Manager directo.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"Para compras de software, licencias SaaS o insumos de oficina menores a USD 200, basta con la aprobación del Manager directo.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 5.034545082831755,
+      "chunks_related": [
+        "finance_processes.md_1",
+        "finance_processes.md_3",
+        "finance_processes.md_2"
+      ]
+    },
+    {
+      "id": "R-22",
+      "tipo": "hard_negative",
+      "fuera_de_base": false,
+      "respuesta": "No es necesario subir un certificado médico, ya que las ausencias de hasta 3 días corridos se justifican cargando una declaración jurada en el portal de People [hr_policies.md_3].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "No es necesario subir un certificado médico.",
+          "respaldada": true
+        },
+        {
+          "texto": "Las ausencias de hasta 3 días corridos se justifican cargando una declaración jurada en el portal de People.",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"No es necesario subir un certificado médico.\",\"respaldada\":true},{\"texto\":\"Las ausencias de hasta 3 días corridos se justifican cargando una declaración jurada en el portal de People.\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.7718902500346303,
+      "chunks_related": [
+        "hr_policies.md_3",
+        "hr_policies.md_0",
+        "hr_policies.md_1"
+      ]
+    },
+    {
+      "id": "R-23",
+      "tipo": "hard_negative",
+      "fuera_de_base": false,
+      "respuesta": "Sí, debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como el café del edificio de la oficina [it_manual.md_4].",
+      "abstiene": false,
+      "faithfulness": 0.5,
+      "afirmaciones": [
+        {
+          "texto": "debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas",
+          "respaldada": true
+        },
+        {
+          "texto": "como el café del edificio de la oficina",
+          "respaldada": false
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"debes usar la VPN corporativa al conectarte desde redes Wi-Fi públicas\",\"respaldada\":true},{\"texto\":\"como el café del edificio de la oficina\",\"respaldada\":false}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.5164676250424236,
+      "chunks_related": [
+        "it_manual.md_4",
+        "it_manual.md_3",
+        "it_manual.md_6"
+      ]
+    },
+    {
+      "id": "R-24",
+      "tipo": "fuera_de_base",
+      "fuera_de_base": true,
+      "respuesta": "No tengo información sobre si Nubbix tiene estacionamiento gratis para empleados en la oficina.",
+      "abstiene": true,
+      "faithfulness": null,
+      "afirmaciones": [],
+      "juez_fidelidad": "",
+      "hechos_cubiertos": null,
+      "citas_validas": null,
+      "s_generacion": 3.308268832974136,
+      "chunks_related": [
+        "hr_policies.md_0",
+        "hr_policies.md_4",
+        "hr_policies.md_5"
+      ]
+    },
+    {
+      "id": "R-25",
+      "tipo": "fuera_de_base",
+      "fuera_de_base": true,
+      "respuesta": "No tengo información sobre cuántos días de guardería paga la empresa por hijo.",
+      "abstiene": true,
+      "faithfulness": null,
+      "afirmaciones": [],
+      "juez_fidelidad": "",
+      "hechos_cubiertos": null,
+      "citas_validas": null,
+      "s_generacion": 3.3228638330474496,
+      "chunks_related": [
+        "hr_policies.md_1",
+        "hr_policies.md_0",
+        "hr_policies.md_4"
+      ]
+    },
+    {
+      "id": "R-26",
+      "tipo": "directa",
+      "fuera_de_base": false,
+      "respuesta": "La renovación de equipos de cómputo se realiza cada 3 años [it_manual.md_1].",
+      "abstiene": false,
+      "faithfulness": 1.0,
+      "afirmaciones": [
+        {
+          "texto": "La renovación de equipos de cómputo se realiza cada 3 años",
+          "respaldada": true
+        }
+      ],
+      "juez_fidelidad": "{\"afirmaciones\":[{\"texto\":\"La renovación de equipos de cómputo se realiza cada 3 años\",\"respaldada\":true}]}",
+      "hechos_cubiertos": 1.0,
+      "citas_validas": 1.0,
+      "s_generacion": 3.322427459061146,
+      "chunks_related": [
+        "it_manual.md_1",
+        "it_manual.md_0",
+        "it_manual.md_2"
+      ]
+    }
+  ]
+}

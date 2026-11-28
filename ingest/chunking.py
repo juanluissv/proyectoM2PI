@@ -7,12 +7,18 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 STRATEGY_HEADER_BASED = 'header_based'
+STRATEGY_FIXED_OVERLAP = 'fixed_overlap'
 
-# Reserved for a future fixed-size strategy (not used by header_based).
+# header_based: subdivide long ## sections by author blocks (instructions/chunkingEstructura).
 DEFAULT_MAX_TOKENS = 115
+
+# fixed_overlap: sliding window (instructions/ingestChunking: ~400–600 chars, overlap 50–100).
+DEFAULT_CHUNK_CHARS = 512
+DEFAULT_OVERLAP_CHARS = 80
+
 CHARS_PER_TOKEN = 4
 
 INGEST_DIR = Path(__file__).resolve().parent
@@ -150,6 +156,153 @@ def secciones_por_encabezados(texto: str, titulo_doc: str) -> list[Section]:
 	return secciones
 
 
+@dataclass(frozen=True)
+class _TextSpan:
+	start: int
+	end: int
+	section: str
+	header_path: str
+
+
+def _linearize_document(
+	texto: str,
+	titulo_doc: str,
+) -> tuple[str, list[_TextSpan]]:
+	"""Concatenate sections with header paths; spans map byte offsets → section."""
+	secciones = secciones_por_encabezados(texto, titulo_doc)
+	if not secciones:
+		bloque = titulo_doc
+		return bloque, [_TextSpan(0, len(bloque), titulo_doc, titulo_doc)]
+
+	partes: list[str] = []
+	spans: list[_TextSpan] = []
+	offset = 0
+	for seccion in secciones:
+		bloque = f'{seccion.header_path}\n\n{seccion.body}\n\n'
+		start = offset
+		offset += len(bloque)
+		spans.append(
+			_TextSpan(
+				start=start,
+				end=offset,
+				section=seccion.title,
+				header_path=seccion.header_path,
+			)
+		)
+		partes.append(bloque)
+	return ''.join(partes), spans
+
+
+def _span_at_position(spans: list[_TextSpan], pos: int, fallback: str) -> tuple[str, str]:
+	for span in spans:
+		if span.start <= pos < span.end:
+			return span.section, span.header_path
+	if spans:
+		last = spans[-1]
+		return last.section, last.header_path
+	return fallback, fallback
+
+
+def _snap_end_on_word(text: str, start: int, end: int) -> int:
+	if end >= len(text):
+		return end
+	ventana = min(48, end - start)
+	corte = text.rfind(' ', end - ventana, end)
+	if corte > start:
+		return corte
+	return end
+
+
+def chunk_fixed_overlap_file(
+	doc_path: Path,
+	*,
+	chunk_chars: int = DEFAULT_CHUNK_CHARS,
+	overlap_chars: int = DEFAULT_OVERLAP_CHARS,
+	strategy: str = STRATEGY_FIXED_OVERLAP,
+) -> list[Chunk]:
+	"""Fixed-size windows with overlap over the full document text."""
+	if overlap_chars >= chunk_chars:
+		raise ValueError('overlap_chars debe ser menor que chunk_chars')
+
+	texto = doc_path.read_text(encoding='utf-8')
+	lineas = texto.splitlines()
+	titulo_doc = _extraer_titulo_documento(lineas)
+	source = doc_path.name
+	doc_id = doc_path.stem
+
+	linear, spans = _linearize_document(texto, titulo_doc)
+	if not linear.strip():
+		return []
+
+	chunks: list[Chunk] = []
+	idx = 0
+	pos = 0
+	length = len(linear)
+
+	while pos < length:
+		raw_end = min(pos + chunk_chars, length)
+		end = _snap_end_on_word(linear, pos, raw_end)
+		slice_raw = linear[pos:end].strip()
+		if not slice_raw:
+			if end >= length:
+				break
+			pos = max(pos + 1, end - overlap_chars)
+			continue
+
+		mid = pos + (end - pos) // 2
+		section, header_path = _span_at_position(spans, mid, titulo_doc)
+
+		if slice_raw.startswith(header_path):
+			contenido = slice_raw
+		else:
+			contenido = f'{header_path}\n\n{slice_raw}'
+
+		chunk_id = f'{source}_{idx}'
+		chunks.append(
+			Chunk(
+				chunk_id=chunk_id,
+				source=source,
+				doc=doc_id,
+				titulo_doc=titulo_doc,
+				section=section,
+				header_path=header_path,
+				content=contenido,
+				strategy=strategy,
+				part_index=0,
+				part_total=1,
+			)
+		)
+		idx += 1
+
+		if end >= length:
+			break
+		pos = max(0, end - overlap_chars)
+
+	# part_index / part_total within each section (for metadata)
+	por_seccion: dict[str, list[Chunk]] = {}
+	for ch in chunks:
+		por_seccion.setdefault(ch.section, []).append(ch)
+	rebuilt: list[Chunk] = []
+	for ch in chunks:
+		hermanos = por_seccion[ch.section]
+		part_idx = hermanos.index(ch)
+		rebuilt.append(
+			Chunk(
+				chunk_id=ch.chunk_id,
+				source=ch.source,
+				doc=ch.doc,
+				titulo_doc=ch.titulo_doc,
+				section=ch.section,
+				header_path=ch.header_path,
+				content=ch.content,
+				strategy=ch.strategy,
+				part_index=part_idx,
+				part_total=len(hermanos),
+			)
+		)
+	return rebuilt
+
+
 def chunk_por_seccion(
 	doc_path: Path,
 	con_ruta: bool = True,
@@ -203,15 +356,27 @@ def load_corpus(corpus_dir: Path | None = None) -> list[Path]:
 
 def chunk_corpus(
 	corpus_dir: Path | None = None,
-	strategy: Literal['header_based'] = STRATEGY_HEADER_BASED,
+	strategy: str = STRATEGY_HEADER_BASED,
+	*,
+	chunk_chars: int = DEFAULT_CHUNK_CHARS,
+	overlap_chars: int = DEFAULT_OVERLAP_CHARS,
 ) -> list[Chunk]:
-	"""Chunk all corpus files with the header-based strategy."""
-	if strategy != STRATEGY_HEADER_BASED:
-		raise ValueError(f'Estrategia no implementada aún: {strategy}')
-
+	"""Chunk all corpus files for the given strategy."""
 	todos: list[Chunk] = []
 	for ruta in load_corpus(corpus_dir):
-		todos.extend(chunk_por_seccion(ruta, strategy=strategy))
+		if strategy == STRATEGY_HEADER_BASED:
+			todos.extend(chunk_por_seccion(ruta, strategy=strategy))
+		elif strategy == STRATEGY_FIXED_OVERLAP:
+			todos.extend(
+				chunk_fixed_overlap_file(
+					ruta,
+					chunk_chars=chunk_chars,
+					overlap_chars=overlap_chars,
+					strategy=strategy,
+				)
+			)
+		else:
+			raise ValueError(f'Estrategia no implementada: {strategy}')
 	return todos
 
 
@@ -263,17 +428,28 @@ def pinecone_upsert_record(
 def save_chunks_markdown(
 	chunks: list[Chunk],
 	path: Path | None = None,
+	*,
+	strategy: str | None = None,
 ) -> Path:
 	"""Write all chunks to a markdown file for visual inspection."""
 	destino = path or CHUNKS_EXPORT_PATH
 	por_archivo = _resumen_por_archivo(chunks)
 	generado = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+	estrategia = strategy or (chunks[0].strategy if chunks else STRATEGY_HEADER_BASED)
+	regla = (
+		'un chunk por cada sección `##` (cuerpo completo)'
+		if estrategia == STRATEGY_HEADER_BASED
+		else (
+			f'ventana fija {DEFAULT_CHUNK_CHARS} caracteres, '
+			f'overlap {DEFAULT_OVERLAP_CHARS} (texto lineal por doc)'
+		)
+	)
 
 	lineas = [
-		'# Chunks export — header_based\n',
+		f'# Chunks export — {estrategia}\n',
 		f'- **Generado:** {generado}\n',
-		f'- **Estrategia:** `{STRATEGY_HEADER_BASED}`\n',
-		'- **Regla:** un chunk por cada sección `##` (cuerpo completo)\n',
+		f'- **Estrategia:** `{estrategia}`\n',
+		f'- **Regla:** {regla}\n',
 		f'- **Total chunks:** {len(chunks)}\n',
 		'- **Por archivo:** '
 		+ ', '.join(f'`{k}`={v}' for k, v in sorted(por_archivo.items()))
@@ -309,13 +485,28 @@ def _format_chunk_preview(chunk: Chunk, max_body_chars: int = 280) -> str:
 
 
 def main() -> None:
-	chunks = chunk_corpus()
+	import argparse
+
+	parser = argparse.ArgumentParser(description='Exportar chunks del corpus')
+	parser.add_argument(
+		'--strategy',
+		default=STRATEGY_HEADER_BASED,
+		choices=[STRATEGY_HEADER_BASED, STRATEGY_FIXED_OVERLAP],
+	)
+	parser.add_argument('--chunk-chars', type=int, default=DEFAULT_CHUNK_CHARS)
+	parser.add_argument('--overlap-chars', type=int, default=DEFAULT_OVERLAP_CHARS)
+	args = parser.parse_args()
+
+	chunks = chunk_corpus(
+		strategy=args.strategy,
+		chunk_chars=args.chunk_chars,
+		overlap_chars=args.overlap_chars,
+	)
 	por_archivo = _resumen_por_archivo(chunks)
-	export_md = save_chunks_markdown(chunks)
+	export_md = save_chunks_markdown(chunks, strategy=args.strategy)
 	export_jsonl = save_chunks_jsonl(chunks)
 
-	print(f'Estrategia: {STRATEGY_HEADER_BASED}')
-	print('Regla: un chunk por sección ## (texto completo)')
+	print(f'Estrategia: {args.strategy}')
 	print(f'Total chunks: {len(chunks)}')
 	print('Por archivo:', ', '.join(f'{k}={v}' for k, v in sorted(por_archivo.items())))
 	print(f'Exportado: {export_md}')

@@ -9,11 +9,9 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from pinecone import Pinecone, ServerlessSpec
 
-from ingest.chunking import STRATEGY_HEADER_BASED
+from ingest.chunking import STRATEGY_FIXED_OVERLAP, STRATEGY_HEADER_BASED
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
-STRATEGY_FIXED_OVERLAP = 'fixed_overlap'
 
 STRATEGY_INDEX_ENV = {
 	STRATEGY_HEADER_BASED: 'PINECONE_INDEX_HEADER_BASED',

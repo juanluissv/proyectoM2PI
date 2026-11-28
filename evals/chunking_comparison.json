@@ -1,0 +1,86 @@
+{
+  "config_a": {
+    "strategy": "header_based",
+    "top_k": 3,
+    "mode": "hybrid_rrf"
+  },
+  "config_b": {
+    "strategy": "fixed_overlap",
+    "top_k": 3,
+    "mode": "hybrid_rrf"
+  },
+  "strategies": [
+    "header_based",
+    "fixed_overlap"
+  ],
+  "comparison_rows": [
+    {
+      "metric": "precision@k",
+      "retrieval": true,
+      "header_based": 0.3611111111111111,
+      "fixed_overlap": 0.4305555555555555
+    },
+    {
+      "metric": "recall@k",
+      "retrieval": true,
+      "header_based": 1.0,
+      "fixed_overlap": 1.0
+    },
+    {
+      "metric": "hit@k",
+      "retrieval": true,
+      "header_based": 1.0,
+      "fixed_overlap": 1.0
+    },
+    {
+      "metric": "mrr",
+      "retrieval": true,
+      "header_based": 0.9791666666666666,
+      "fixed_overlap": 0.9791666666666666
+    },
+    {
+      "metric": "hit_expected_chunks",
+      "retrieval": true,
+      "header_based": 1.0,
+      "fixed_overlap": 1.0
+    },
+    {
+      "metric": "faithfulness",
+      "retrieval": false,
+      "header_based": 1.0,
+      "fixed_overlap": 0.9791666666666666
+    },
+    {
+      "metric": "hechos_cubiertos",
+      "retrieval": false,
+      "header_based": 0.9583333333333334,
+      "fixed_overlap": 0.9583333333333334
+    },
+    {
+      "metric": "citas_validas",
+      "retrieval": false,
+      "header_based": 1.0,
+      "fixed_overlap": 1.0
+    },
+    {
+      "metric": "abstencion_ok_fuera",
+      "retrieval": false,
+      "header_based": 1.0,
+      "fixed_overlap": 1.0
+    }
+  ],
+  "recall_por_tipo_a": {
+    "directa": 1.0,
+    "sinonimo": 1.0,
+    "codigo": 1.0,
+    "multi_doc": 1.0,
+    "hard_negative": 1.0
+  },
+  "recall_por_tipo_b": {
+    "directa": 1.0,
+    "sinonimo": 1.0,
+    "codigo": 1.0,
+    "multi_doc": 1.0,
+    "hard_negative": 1.0
+  }
+}

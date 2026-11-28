@@ -12,6 +12,7 @@ import argparse
 import sys
 
 from ingest.chunking import (
+	STRATEGY_FIXED_OVERLAP,
 	STRATEGY_HEADER_BASED,
 	chunk_corpus,
 	pinecone_upsert_record,
@@ -20,7 +21,6 @@ from ingest.chunking import (
 )
 from ingest.embeddings import embed_texts
 from ingest.pinecone_setup import (
-	STRATEGY_FIXED_OVERLAP,
 	connect_index,
 	embedding_dimension,
 	embedding_model,
@@ -34,13 +34,7 @@ UPSERT_BATCH_SIZE = 100
 
 
 def _chunk_for_strategy(strategy: str):
-	if strategy == STRATEGY_HEADER_BASED:
-		return chunk_corpus(strategy=STRATEGY_HEADER_BASED)
-	if strategy == STRATEGY_FIXED_OVERLAP:
-		raise NotImplementedError(
-			'fixed_overlap aún no está implementado en chunking.py'
-		)
-	raise ValueError(f'Estrategia desconocida: {strategy}')
+	return chunk_corpus(strategy=strategy)
 
 
 def run_ingest(
@@ -70,7 +64,7 @@ def run_ingest(
 	print(f'Chunks: {len(chunks)}')
 
 	if export_artifacts:
-		md_path = save_chunks_markdown(chunks)
+		md_path = save_chunks_markdown(chunks, strategy=strategy)
 		jsonl_path = save_chunks_jsonl(chunks)
 		print(f'Exportado: {md_path}')
 		print(f'Exportado: {jsonl_path}')

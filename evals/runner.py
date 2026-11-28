@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from ingest.chunking import STRATEGY_HEADER_BASED
+from ingest.chunking import STRATEGY_FIXED_OVERLAP, STRATEGY_HEADER_BASED
 
 from evals.faithfulness import (
 	fraccion_citas_validas,
@@ -283,6 +283,7 @@ def main() -> None:
 	parser.add_argument(
 		'--strategy',
 		default=STRATEGY_HEADER_BASED,
+		choices=[STRATEGY_HEADER_BASED, STRATEGY_FIXED_OVERLAP],
 	)
 	parser.add_argument('--top-k', type=int, default=DEFAULT_TOP_K)
 	parser.add_argument('--retrieval-only', action='store_true')

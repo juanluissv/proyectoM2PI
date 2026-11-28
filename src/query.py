@@ -14,7 +14,7 @@ import os
 import sys
 from typing import Any
 
-from ingest.chunking import STRATEGY_HEADER_BASED
+from ingest.chunking import STRATEGY_FIXED_OVERLAP, STRATEGY_HEADER_BASED
 from ingest.embeddings import embed_texts
 from ingest.pinecone_setup import (
 	connect_index,
@@ -190,7 +190,7 @@ def main() -> None:
 	parser.add_argument(
 		'--strategy',
 		default=STRATEGY_HEADER_BASED,
-		choices=[STRATEGY_HEADER_BASED],
+		choices=[STRATEGY_HEADER_BASED, STRATEGY_FIXED_OVERLAP],
 		help='Índice Pinecone según estrategia de chunking',
 	)
 	parser.add_argument(
