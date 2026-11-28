@@ -1,0 +1,30 @@
+Precision/recall de retrieval
+
+Qué se mide en el retrieval
+La primera pregunta es si la búsqueda le entregó al modelo lo que necesitaba. Se responde comparando los k fragmentos recuperados con la evidencia etiquetada para cada pregunta: el texto que contiene la respuesta, copiado del documento.  etiquetar por evidencia y no por identificador de chunk permite comparar estrategias de chunking y configuraciones de búsqueda distintas con el mismo conjunto de preguntas.
+
+Un fragmento recuperado cubre una pieza de evidencia si la contiene completa. Con esa definición:
+
+precision@k: de los k fragmentos recuperados, qué fracción cubre alguna pieza de evidencia. Mide cuánto de lo que el modelo lee es útil.
+recall@k: de las piezas de evidencia que la respuesta necesita, qué fracción quedó cubierta en el top-k. Mide si la información necesaria llegó.
+
+precision@k = fragmentos del top-k que cubren alguna pieza / k
+recall@k    = piezas de evidencia cubiertas en el top-k / piezas de evidencia necesarias
+
+def metricas_retrieval(textos_top_k, piezas, k):
+    """`textos_top_k`: los k fragmentos recuperados, en orden. `piezas`: la evidencia (textos completos)."""
+    cubre = [any(p in t for p in piezas) for t in textos_top_k[:k]]
+    cubiertas = [p for p in piezas if any(p in t for t in textos_top_k[:k])]
+    primera = next((i for i, c in enumerate(cubre, 1) if c), None)
+    return {
+        "precision": sum(cubre) / k,
+        "recall": len(cubiertas) / len(piezas),
+        "hit": primera is not None,
+        "rr": 1 / primera if primera else 0.0,
+    }
+
+Cómo interpretar los valores
+Una precision baja no siempre es una alarma. Si la mayoría de las preguntas tiene la evidencia en un solo fragmento, el máximo posible de precision@3 es 33%, aunque la búsqueda sea perfecta. La precision importa como costo (tokens de ruido que el modelo lee y que se pagan) y como riesgo (fragmentos parecidos que pueden confundir al modelo), no como nota.
+El recall es la métrica que más importa en el retrieval. Lo que no llega al contexto, el modelo no lo puede usar. Un recall bajo marca un techo para todo lo que viene después.
+El promedio esconde dónde falla. Las métricas se desagregan por tipo de pregunta (simple, con sinónimos, con códigos, que cruza documentos, con una política parecida que compite): una configuración puede ganar en el promedio y perder justamente en el tipo de pregunta que más importa.
+Las comparaciones se hacen en igualdad de condiciones: mismo conjunto de preguntas, mismo k y misma definición de cobertura.

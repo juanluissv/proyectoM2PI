@@ -112,10 +112,19 @@ python -m src.query --question "¿Hasta qué día del mes puedo cargar una rendi
 ### 3. Evaluaciones
 
 ```bash
-python -m evals.runner
+# Retrieval solamente (sin LLM de respuesta ni juez)
+python -m evals.runner --strategy header_based --retrieval-only
+
+# Suite completa (retrieval + generación + juez de faithfulness)
+python -m evals.runner --strategy header_based --output evals/last_run.json
+
+# Comparar vector vs híbrido en retrieval
+python -m evals.runner --retrieval-only --vector-only
 ```
 
-El runner debe reportar retrieval (precision/recall) y generación (groundedness) **por separado**, para **cada** estrategia de chunking.
+Golden: `evals/dataset.jsonl` (26 preguntas). Prompts: `prompts/generation.yaml`, `prompts/groundedness.yaml`.
+
+El runner reporta retrieval (precision/recall) y generación (groundedness) **por separado**, para **cada** estrategia de chunking.
 
 ---
 

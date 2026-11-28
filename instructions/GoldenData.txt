@@ -1,0 +1,62 @@
+Qué es un golden dataset
+Un golden dataset es un conjunto de preguntas de referencia, cada una con todo lo necesario para evaluar al sistema sin intervención humana en cada corrida. Es la regla con la que se mide: si está mal construido, todas las métricas que dependen de él están mal.
+
+Cada pregunta del golden lleva, además del texto de la pregunta:
+
+Campo
+Evidencia (texto copiado del documento, con alternativas)
+
+Para qué sirve
+Saber si el retrieval trajo lo necesario
+
+Métricas que lo usan
+Precision, recall, hit, MRR
+
+Campo
+Respuesta de referencia (lo mínimo que una buena respuesta dice)
+
+Para qué sirve
+Evaluar si la respuesta es correcta
+
+Métricas que lo usan
+Correctitud
+
+Campo
+Tipo de pregunta
+
+Para qué sirve
+Desagregar los resultados
+
+Métricas que lo usan
+Todas, por tipo
+
+Campo
+Hard negative (la política parecida que puede confundir)
+
+Para qué sirve
+Explicar por qué falla una pregunta
+
+Métricas que lo usan
+Diagnóstico
+
+Ejemplo:
+{
+    "id": "G-07", "tipo": "hard_negative",
+ "pregunta": "Mi gato pesa 9 kg con el bolso, ¿puede viajar conmigo en la cabina?",
+ "evidencia": [["Las mascotas viajan en cabina si el peso total, incluido el bolso, no supera los 8 kg"]],
+ "respuesta_referencia": "No en cabina: el límite es de 8 kg con el bolso incluido.",
+ "hechos_clave": ["8 kg"],
+ "hard_negative": "El límite de peso del equipaje de mano también es de 8 kg, pero es otra regla.",
+ "fuera_de_base": false
+ }
+
+
+Qué tiene que cubrir
+Un golden armado sólo con preguntas fáciles da números altos que no dicen nada. Tiene que incluir los tipos de pregunta que hacen fallar a un RAG:
+
+Simples, como control.
+Con sinónimos o paráfrasis, que no comparten vocabulario con el documento.
+Con códigos (siglas, clases, identificadores), donde la búsqueda vectorial pierde.
+Que cruzan documentos, cuya respuesta necesita dos fragmentos.
+Con un hard negative: una política parecida que compite con la correcta.
+Fuera de la base, idealmente con vocabulario que sí aparece en el corpus, para que la trampa sea real.

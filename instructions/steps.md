@@ -78,12 +78,13 @@ python -m ingest.ingest --strategy header_based
 | ✅ | Salida JSON: `{ user_question, system_answer, chunks_related }` |
 | 🔶 | Cliente OpenAI en consulta (listo); Gemini fallback en query **no** implementado |
 | 🔶 | Citas en `system_answer` + alineación estricta con `chunks_related` (revisar calidad) |
-| ⬜ | **Búsqueda híbrida** (léxica + vectorial) + fusión documentada (RRF o ponderada) — **obligatorio consigna** |
+| ✅ | **Búsqueda híbrida** BM25 + vector + **RRF** (`src/bm25.py`, `src/hybrid.py`; default en `query.py`) |
 
 **Comando consulta**
 
 ```bash
 python -m src.query -q "¿Hasta qué día cargo rendiciones en ExpenseHub?" --pretty
+# comparar: --vector-only --retrieval-only
 ```
 
 ---
@@ -92,9 +93,9 @@ python -m src.query -q "¿Hasta qué día cargo rendiciones en ExpenseHub?" --pr
 
 | Estado | Tarea |
 |--------|--------|
-| ⬜ | `prompts/` — prompt de generación en YAML |
-| ⬜ | `prompts/` — prompt del juez de **groundedness** en YAML |
-| ⬜ | Instrucciones en prompt: responder solo con contexto + citar `chunk_id` |
+| ✅ | `prompts/generation.yaml` — generación (cargado en `src/query.py`) |
+| ✅ | `prompts/groundedness.yaml` — juez de **faithfulness** |
+| ✅ | Instrucciones en prompt: contexto + citar `chunk_id` + abstención |
 
 ---
 
@@ -102,12 +103,12 @@ python -m src.query -q "¿Hasta qué día cargo rendiciones en ExpenseHub?" --pr
 
 | Estado | Tarea |
 |--------|--------|
-| 🔶 | `evals/dataset.jsonl` — archivo existe, **vacío** |
-| ⬜ | Golden dataset **≥25** preguntas (directas, sinónimos, cruzan docs, distractores) |
-| ⬜ | Chunks esperados etiquetados **por estrategia de chunking** |
-| 🔶 | `evals/runner.py` — archivo existe, **sin implementar** |
-| ⬜ | Métricas **retrieval**: precision / recall (separado de generación) |
-| ⬜ | Métricas **generación**: groundedness (LLM-as-judge) |
+| ✅ | `evals/dataset.jsonl` — **26** preguntas (`header_based` + evidencia texto) |
+| ✅ | Golden dataset: tipos directa, sinónimo, codigo, multi_doc, hard_negative, fuera_de_base |
+| 🔶 | Chunks esperados `fixed_overlap` — pendiente segunda estrategia |
+| ✅ | `evals/runner.py` — retrieval + generación (faithfulness) por separado |
+| ✅ | Métricas **retrieval**: precision@k, recall@k, hit@k, MRR (`evals/metrics_retrieval.py`) |
+| ✅ | Métricas **generación**: groundedness / faithfulness (`evals/faithfulness.py` + juez YAML) |
 | ⬜ | Runner sobre **ambas** estrategias; mismos `top_k` y dataset para comparar chunking |
 
 ---
@@ -143,7 +144,7 @@ python -m src.query -q "¿Hasta qué día cargo rendiciones en ExpenseHub?" --pr
 |--------|------|
 | ✅ | API keys por entorno, no en código |
 | 🔶 | Ingesta de cero con un comando **por estrategia** (solo `header_based` hoy) |
-| 🔶 | Consulta con JSON válido y citas reales (`header_based` vector+LLM OK; híbrida falta) |
+| 🔶 | Consulta con JSON válido y citas reales (`header_based` híbrido + LLM OK) |
 | ⬜ | Evals corridas ×2 estrategias → números en README |
 | 🔶 | Repo autocontenido: clonar → instalar → indexar → consultar |
 
@@ -151,8 +152,7 @@ python -m src.query -q "¿Hasta qué día cargo rendiciones en ExpenseHub?" --pr
 
 ## Orden sugerido para lo que sigue
 
-1. **Búsqueda híbrida** en `src/query.py` (obligatorio; vectorial ya está)
-2. **`prompts/generation.yaml`** y cargar prompts desde YAML (sacar texto hardcodeado)
+1. **`prompts/generation.yaml`** y cargar prompts desde YAML (sacar texto hardcodeado)
 3. **`fixed_overlap`** + ingest al segundo índice
 4. **`evals/dataset.jsonl`** (≥25) + **`evals/runner.py`**
 5. README: Pinecone, query, híbrida, tabla chunking, métricas

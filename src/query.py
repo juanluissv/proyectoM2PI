@@ -1,9 +1,9 @@
 """
-Vector search over Pinecone + respuesta con LLM (header_based index).
+Hybrid search (BM25 + Pinecone vector + RRF) and LLM answer (header_based index).
 
 Usage:
   python -m src.query --question "¿Cuántos días de vacaciones tengo?"
-  python -m src.query -q "..." --top-k 5 --retrieval-only
+  python -m src.query -q "ExpenseHub día 25" --vector-only --retrieval-only --pretty
 """
 
 from __future__ import annotations
@@ -24,6 +24,9 @@ from ingest.pinecone_setup import (
 	index_name_for_strategy,
 )
 
+from .hybrid import hybrid_candidates, retrieve_hybrid, rrf_k
+from .prompts_loader import load_prompt
+
 DEFAULT_TOP_K = 3
 DEFAULT_CHAT_MODEL = 'gpt-4o-mini'
 
@@ -38,7 +41,7 @@ def retrieve_vector(
 	top_k: int = DEFAULT_TOP_K,
 	strategy: str = STRATEGY_HEADER_BASED,
 ) -> list[Any]:
-	"""Embed the question and query Pinecone; returns match objects."""
+	"""Embed the question and query Pinecone only (no BM25/RRF)."""
 	openai_client = get_openai_client()
 	pc = get_pinecone_client()
 	index = connect_index(pc, strategy)
@@ -64,32 +67,29 @@ def match_to_chunk_related(match: Any) -> dict[str, Any]:
 
 
 def format_context_chunks(matches: list[Any]) -> list[str]:
-	"""Build context strings for the LLM (id + path + body)."""
 	blocks: list[str] = []
 	for match in matches:
 		meta = match.metadata or {}
 		texto = meta.get('texto') or ''
 		path = meta.get('header_path', '')
-		header = f"[{match.id}] {path}".strip()
+		header = f'[{match.id}] {path}'.strip()
 		blocks.append(f'{header}\n{texto}'.strip())
 	return blocks
 
 
 def prompt_with_context_builder(question: str, docs: list[str]) -> str:
+	cfg = load_prompt('generation')
 	delim = '\n\n---\n\n'
-	rules = (
-		'Sos Nubbix Assist. Respondé usando SOLO los fragmentos en Context.\n'
-		'- Citá los chunk_id entre corchetes cuando uses un fragmento '
-		'(ej. [hr_policies.md_0]).\n'
-		'- Si la respuesta no está en Context, decilo claramente.\n'
-	)
-	prompt_start = f'{rules}\n\nContext (fragmentos oficiales):\n'
-	prompt_end = f'\n\nPregunta del empleado: {question}\nRespuesta:'
-	return prompt_start + delim.join(docs) + prompt_end
+	rules = cfg['user_rules'].strip()
+	context = delim.join(docs)
+	return cfg['user_template'].format(
+		rules=rules,
+		context=context,
+		question=question,
+	).strip()
 
 
 def generate_answer(question: str, matches: list[Any]) -> str:
-	"""LLM answer grounded on retrieved chunks (optional step)."""
 	if not matches:
 		return (
 			'No encontré fragmentos relevantes en la documentación '
@@ -99,11 +99,8 @@ def generate_answer(question: str, matches: list[Any]) -> str:
 	client = get_openai_client()
 	docs = format_context_chunks(matches)
 	prompt = prompt_with_context_builder(question, docs)
-	system = (
-		'Asistente de conocimiento interno de Nubbix. '
-		'Solo usá información del mensaje del usuario (Context). '
-		'Cité chunk_id entre corchetes.'
-	)
+	gen_cfg = load_prompt('generation')
+	system = gen_cfg['system'].strip()
 	res = client.chat.completions.create(
 		model=_chat_model(),
 		messages=[
@@ -119,13 +116,17 @@ def build_response(
 	question: str,
 	matches: list[Any],
 	system_answer: str,
+	*,
+	retrieval: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-	chunks_related = [match_to_chunk_related(m) for m in matches]
-	return {
+	out: dict[str, Any] = {
 		'user_question': question,
 		'system_answer': system_answer,
-		'chunks_related': chunks_related,
+		'chunks_related': [match_to_chunk_related(m) for m in matches],
 	}
+	if retrieval is not None:
+		out['retrieval'] = retrieval
+	return out
 
 
 def run_query(
@@ -134,21 +135,45 @@ def run_query(
 	top_k: int = DEFAULT_TOP_K,
 	strategy: str = STRATEGY_HEADER_BASED,
 	retrieval_only: bool = False,
+	vector_only: bool = False,
 ) -> dict[str, Any]:
-	matches = retrieve_vector(question, top_k=top_k, strategy=strategy)
-	if retrieval_only:
-		return {
-			'user_question': question,
-			'system_answer': '',
-			'chunks_related': [match_to_chunk_related(m) for m in matches],
+	retrieval_meta: dict[str, Any] | None = None
+
+	if vector_only:
+		matches = retrieve_vector(question, top_k=top_k, strategy=strategy)
+		retrieval_meta = {
+			'method': 'vector',
+			'top_k': top_k,
 		}
+	else:
+		matches, fusion_meta = retrieve_hybrid(
+			question,
+			top_k=top_k,
+			strategy=strategy,
+		)
+		retrieval_meta = fusion_meta
+		retrieval_meta['top_k'] = top_k
+
+	if retrieval_only:
+		return build_response(
+			question,
+			matches,
+			'',
+			retrieval=retrieval_meta,
+		)
+
 	answer = generate_answer(question, matches)
-	return build_response(question, matches, answer)
+	return build_response(
+		question,
+		matches,
+		answer,
+		retrieval=retrieval_meta,
+	)
 
 
 def main() -> None:
 	parser = argparse.ArgumentParser(
-		description='Consulta Nubbix Assist (búsqueda vectorial en Pinecone)',
+		description='Consulta Nubbix Assist (híbrida BM25 + vector + RRF)',
 	)
 	parser.add_argument(
 		'-q',
@@ -160,13 +185,18 @@ def main() -> None:
 		'--top-k',
 		type=int,
 		default=DEFAULT_TOP_K,
-		help=f'Cantidad de chunks a recuperar (default {DEFAULT_TOP_K})',
+		help=f'Chunks finales tras fusión (default {DEFAULT_TOP_K})',
 	)
 	parser.add_argument(
 		'--strategy',
 		default=STRATEGY_HEADER_BASED,
 		choices=[STRATEGY_HEADER_BASED],
 		help='Índice Pinecone según estrategia de chunking',
+	)
+	parser.add_argument(
+		'--vector-only',
+		action='store_true',
+		help='Solo búsqueda vectorial en Pinecone (sin BM25/RRF)',
 	)
 	parser.add_argument(
 		'--retrieval-only',
@@ -186,14 +216,17 @@ def main() -> None:
 			top_k=args.top_k,
 			strategy=args.strategy,
 			retrieval_only=args.retrieval_only,
+			vector_only=args.vector_only,
 		)
-	except RuntimeError as err:
+	except (RuntimeError, ValueError) as err:
 		print(err, file=sys.stderr)
 		sys.exit(1)
 
 	index_name = index_name_for_strategy(args.strategy)
+	mode = 'vector' if args.vector_only else 'hybrid_rrf'
 	print(
-		f'# index={index_name} | embedding={embedding_model()} | top_k={args.top_k}',
+		f'# index={index_name} | mode={mode} | embedding={embedding_model()} '
+		f'| top_k={args.top_k} | rrf_k={rrf_k()} | candidates={hybrid_candidates()}',
 		file=sys.stderr,
 	)
 

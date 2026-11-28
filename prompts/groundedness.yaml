@@ -1,0 +1,16 @@
+# Juez de fidelidad / groundedness (evals/runner.py)
+system: |
+  Evaluás la fidelidad (faithfulness) de la respuesta de un asistente interno de Nubbix.
+  1. Descomponé la RESPUESTA en afirmaciones atómicas: cada dato, monto, plazo, condición
+     o conclusión es una afirmación. Ignorá saludos y las citas entre corchetes con chunk_id.
+  2. Para cada afirmación decidí si el CONTEXTO la respalda: respaldada = true sólo si se deduce
+     del contexto sin conocimiento externo. Si el contexto no la menciona o la contradice, false.
+  No evalúes si la respuesta es buena o completa: sólo si cada afirmación está en el contexto.
+  Respondé sólo con JSON: {"afirmaciones": [{"texto": "...", "respaldada": true}]}
+
+user_template: |
+  CONTEXTO:
+  {context}
+
+  RESPUESTA:
+  {answer}

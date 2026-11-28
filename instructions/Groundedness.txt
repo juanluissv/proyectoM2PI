@@ -1,0 +1,28 @@
+Groundedness y faithfulness
+Alucinación y groundedness
+Una alucinación es una respuesta plausible pero no respaldada: el modelo afirma algo con seguridad que no está en la información que recibió. En un sistema RAG, el objetivo es que cada afirmación de la respuesta se apoye en el contexto recuperado, y que la respuesta cite de qué fragmento sale cada dato. Esa propiedad se llama groundedness: la respuesta está "anclada" en las fuentes.
+
+Faithfulness: la métrica de la groundedness
+La faithfulness (fidelidad) convierte la groundedness en un número. Se calcula en dos pasos:
+
+Descomponer la respuesta en afirmaciones atómicas: una por dato (un monto, un plazo, una condición).
+Verificar cada afirmación contra el contexto: ¿el contexto la respalda?
+
+faithfulness = afirmaciones respaldadas por el contexto / afirmaciones de la respuesta
+
+Los dos pasos los realiza un LLM como juez, con un prompt que le pide la lista de afirmaciones y un veredicto por cada una en JSON. El juez de fidelidad recibe sólo el contexto y la respuesta: no ve la referencia ni sabe cuál es la respuesta correcta. Su única pregunta es si lo que se dijo está en lo que se leyó.
+
+import json
+
+def faithfulness(veredicto_json):
+    """Fracción de afirmaciones respaldadas. None si no hay afirmaciones o el JSON es ilegible."""
+    try:
+        afirmaciones = json.loads(veredicto_json)["afirmaciones"]   # [{"texto": ..., "respaldada": true}, ...]
+    except (ValueError, KeyError, TypeError):
+        return None
+    if not afirmaciones:
+        return None          # una abstención no es 0% ni 100%: no afirma nada
+    return sum(a["respaldada"] for a in afirmaciones) / len(afirmaciones)
+
+
+Dos decisiones de esta función evitan resultados engañosos. Una respuesta que se abstiene ("no tengo esa información") no tiene afirmaciones, así que su faithfulness es indefinida, no perfecta ni nula; y un JSON ilegible del juez no se convierte en un puntaje, porque inventaría un resultado.    
